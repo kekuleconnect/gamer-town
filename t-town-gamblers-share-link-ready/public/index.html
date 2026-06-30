@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-Town Gamblers</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <main class="shell">
+      <section id="homeScreen" class="home card-panel">
+        <div class="brand">
+          <div class="brand-mark">T</div>
+          <div>
+            <h1>T-Town Gamblers</h1>
+            <p>Private real-time card table for your friend group.</p>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <form id="createForm" class="stack">
+            <h2>Create a room</h2>
+            <label>
+              Your name
+              <input id="createName" maxlength="24" autocomplete="name" placeholder="Shiv" required />
+            </label>
+
+            <details class="settings">
+              <summary>Game settings</summary>
+              <div class="settings-grid">
+                <label>
+                  Players
+                  <input id="playerLimit" type="number" min="2" max="10" value="10" />
+                </label>
+                <label>
+                  Cards/player
+                  <input id="cardsPerPlayer" type="number" min="1" max="26" value="5" />
+                </label>
+                <label>
+                  Deals/match
+                  <input id="totalDeals" type="number" min="1" max="50" value="10" />
+                </label>
+              </div>
+              <p class="small muted">Default T-Town setup: 10 players, 5 cards each, 10 deals. The app allows fewer players so you can test it.</p>
+            </details>
+
+            <button class="primary" type="submit">Create game</button>
+          </form>
+
+          <form id="joinForm" class="stack">
+            <h2>Join a room</h2>
+            <label>
+              Your name
+              <input id="joinName" maxlength="24" autocomplete="name" placeholder="Your name" required />
+            </label>
+            <label>
+              Room code
+              <input id="roomCode" maxlength="5" placeholder="ABCDE" required />
+            </label>
+            <button type="submit">Join game</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="roomScreen" class="room hidden">
+        <header class="room-header card-panel">
+          <div>
+            <p class="eyebrow">Room</p>
+            <h1 id="roomTitle">T-Town Gamblers</h1>
+            <p id="roomSubtitle" class="muted">Connecting…</p>
+          </div>
+          <div class="header-actions">
+            <button id="copyLinkBtn" type="button">Copy invite link</button>
+            <button id="leaveBtn" type="button" class="ghost">Leave</button>
+          </div>
+        </header>
+
+        <div class="layout">
+          <section class="main-table stack">
+            <div id="statusPanel" class="card-panel"></div>
+            <div id="controlPanel" class="card-panel"></div>
+            <div id="tablePanel" class="card-panel"></div>
+            <div id="handPanel" class="card-panel"></div>
+          </section>
+
+          <aside class="side stack">
+            <div id="playersPanel" class="card-panel"></div>
+            <div class="card-panel stack">
+              <h2>Table log</h2>
+              <div id="logPanel" class="log"></div>
+              <form id="chatForm" class="chat-row">
+                <input id="chatInput" maxlength="240" placeholder="Message the table…" />
+                <button type="submit">Send</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

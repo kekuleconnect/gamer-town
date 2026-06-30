@@ -1,0 +1,19 @@
+{
+  "name": "t-town-gamblers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A real-time browser version of the T-Town Gamblers card game for private friend groups.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/game.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}
